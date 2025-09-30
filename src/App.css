@@ -1,0 +1,161 @@
+/* Estilos Globales y de Tipografía Base */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #fff;
+}
+
+/* ------------------ NavBar y Breadcrumbs ------------------ */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9em;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.nav-links span {
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.breadcrumbs {
+    padding: 10px 40px;
+    background-color: #f7f7f7;
+    font-size: 0.8em;
+    color: #777;
+    border-bottom: 1px solid #ddd;
+}
+
+/* ------------------ Vista Principal del Producto (GRID) ------------------ */
+
+.product-view {
+    display: grid;
+    /* Define 3 columnas: 100px (galería) | 2fr (visor 3D) | 1.5fr (detalles) */
+    grid-template-columns: 100px 2fr 1.5fr; 
+    gap: 30px;
+    padding: 20px 40px;
+    height: 70vh; /* Altura para el Canvas */
+}
+
+/* ------------------ Columna 1: Galería ------------------ */
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 80px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background-color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.8em;
+}
+
+.thumbnail.active {
+    border-color: #a00; /* Borde rojo simulando selección */
+}
+
+/* ------------------ Columna 2: Visor 3D ------------------ */
+
+.canvas-container {
+    background-color: #f0f0f0; /* Fondo gris claro */
+    /* Asegura que el Canvas ocupe todo el espacio del grid */
+    height: 100%; 
+    width: 100%;
+}
+
+/* ------------------ Columna 3: Detalles ------------------ */
+
+.details {
+    padding: 0 20px;
+}
+
+.details h1 {
+    font-size: 1.8em;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.description {
+    font-size: 1em;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+/* Opciones y Botones */
+.options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.select-size, .find-size {
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.add-to-cart {
+    width: 100%;
+    padding: 15px;
+    background-color: #a00; /* Rojo */
+    color: white;
+    border: none;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.info-block p {
+    font-size: 0.9em;
+    margin: 5px 0;
+    color: #555;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+}
+
+
+.canvas-container {
+    position: relative; /* Esencial para posicionar el overlay */
+    background-color: #f0f0f0;
+    height: 100%;
+    width: 100%;
+}
+
+.welcome-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centra el div */
+    z-index: 1; /* Asegura que esté por encima del canvas */
+    color: #aaaaaa;
+    font-size: 1.2em;
+    padding: 10px;
+}
